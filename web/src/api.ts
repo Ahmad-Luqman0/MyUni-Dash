@@ -82,10 +82,11 @@ function qs(values: Record<string, string | number | null | undefined>) {
   return s ? `?${s}` : ''
 }
 
-/** Where the API lives. Empty (the default) means the same site: `/api/...`, which the Vite dev server proxies.
- *  On a host without that proxy (Vercel), set VITE_API_URL to the API's address without the trailing `/api`,
- *  e.g. https://example.com/MyUni; requests then go to https://example.com/MyUni/api/... */
-export const API_BASE = ((import.meta.env.VITE_API_URL as string | undefined) ?? '').trim().replace(/\/+$/, '')
+/** Where the API lives: the same site, `/api/...`, served by the Node functions in web/api (on Vercel and under `vercel dev`). */
+export const API_BASE = ''
+// .NET API (backend/MyUni.API) is switched off for now. To point the dashboard at it again, restore this line and set
+// VITE_API_URL to its address without the trailing `/api`, e.g. https://example.com/MyUni:
+// export const API_BASE = ((import.meta.env.VITE_API_URL as string | undefined) ?? '').trim().replace(/\/+$/, '')
 
 export const urls = {
   companies: () => '/api/filters/companies',

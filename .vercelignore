@@ -1,0 +1,9 @@
+# Only web/ is built on Vercel. Keep local-only files and secrets out of the upload.
+.env
+.env.*
+node_modules
+backend
+tools
+SP's
+*.txt
+web/dist
