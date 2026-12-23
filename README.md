@@ -6,8 +6,8 @@ University dashboard: students, admissions and fee money (collections, receivabl
 |---|---|
 | `web/` | React + Vite + Tailwind + Recharts front end. |
 | `backend/` | ASP.NET Core Web API (built for .NET 5, which the server runs, and .NET 10 for local use). Calls the `dbo.Dashboard_MyUni_*` procedures and serves `/api/*`. |
-| `SP's/` | The 13 procedures: one for the filter lists and one per tab. Edit these. |
-| `all.txt` | All 13 procedures in one script for SSMS (with `GO`). Generated; don't edit by hand. |
+| `SP's/` | The 17 procedures: one for the filter lists and one per tab (Admissions has two). Edit these. |
+| `all.txt` | All 17 procedures in one script for SSMS (with `GO`). Generated; don't edit by hand. |
 | `mac.txt` | The same for DBeaver on Mac (no `GO` lines). Generated; don't edit by hand. |
 | `tools/db/make_scripts.mjs` | Rebuilds `all.txt` and `mac.txt` from `SP's/` (`node tools/db/make_scripts.mjs`). Writes files only. |
 | `tools/db/requires.json` | The tables, views and columns the procedures read. The scripts check these exist before changing anything. |
@@ -38,6 +38,10 @@ They only read the ERP tables: they call no other procedure and change no table.
 | 11 | `Dashboard_MyUni_SalaryStructure` | Salary structure | One row per employee with a current structure: basic, allowances, gross |
 | 12 | `Dashboard_MyUni_SalarySheet` | Salary sheet | Payroll per month, department, branch: gross, deductions, tax, net pay |
 | 13 | `Dashboard_MyUni_Attendance` | Attendance | Per month, department, branch: days worked, absences, leaves, late arrivals, overtime |
+| 14 | `Dashboard_MyUni_Sections` | Sections | Students and seats per section, repeat classes, students without a section |
+| 15 | `Dashboard_MyUni_Teachers` | Teachers | One row per class part (theory or lab of a section): teacher, students, course plan weeks and weeks covered |
+| 16 | `Dashboard_MyUni_Results` | Results | One row per class part with grades: waiting, sent back, published or draft; passed and failed |
+| 17 | `Dashboard_MyUni_Applications` | Admissions | Online applications per degree, decision and test fee state (no semester) |
 
 The scripts also drop the six separate filter-list procedures of the first version (`Dashboard_MyUni_CompanyList` and so on), which `Dashboard_MyUni_Filters` replaces.
 
@@ -77,7 +81,7 @@ The rules follow the ERP's own reports so the numbers match them.
 ## Updating the live database
 
 1. Open `all.txt` (SSMS) or `mac.txt` (DBeaver) and check that the `USE` line names the live database.
-2. Run the whole script. It first checks that every table, view and column the procedures read exists in that database. If something is missing it stops with an error naming it and changes nothing. Otherwise it drops and re-creates the 13 `Dashboard_MyUni_*` procedures (and removes the six retired filter-list procedures if they are there). It changes no table and no other procedure, and can be run again safely.
+2. Run the whole script. It first checks that every table, view and column the procedures read exists in that database. If something is missing it stops with an error naming it and changes nothing. Otherwise it drops and re-creates the 17 `Dashboard_MyUni_*` procedures (and removes the six retired filter-list procedures if they are there). It changes no table and no other procedure, and can be run again safely.
 3. Point the API at the live database: in `backend/MyUni.API/appsettings.json` set the live connection string and list the web site's address under `Cors:AllowedOrigins`. (`Database:RequireApprovedReceipts` is no longer used by the procedures.)
 
 ## Publishing for the server

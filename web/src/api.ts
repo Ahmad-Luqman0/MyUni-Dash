@@ -33,6 +33,25 @@ export interface RegistrationRow extends SemesterDims, DegreeDims { semesterNo: 
 export interface AdmissionRow extends SemesterDims, DegreeDims {
   programType: string | null; announcements: number; seats: number; admitted: number; feeAmount: number
 }
+/** Online applications. They belong to no semester: only the dates (the day applied), campus and degree filters apply. */
+export interface ApplicationRow extends DegreeDims {
+  decision: 'Under review' | 'Confirmed' | 'Rejected'; testFee: string; applications: number; unpaidAmount: number
+}
+/** Main: a section of an intake. Repeat: a class for students taking a course again, with no seat limit. None: students in no section. */
+export interface SectionRow extends SemesterDims, DegreeDims {
+  rowKind: 'Main' | 'Repeat' | 'None'; sectionId: string | null; section: string | null; courseCode: string | null; course: string | null
+  seats: number | null; students: number; freeSeats: number; sectionsMade: boolean
+}
+interface ClassDims extends SemesterDims, DegreeDims {
+  semesterNo: number; courseId: string; courseCode: string | null; course: string | null; part: 'Theory' | 'Lab'; section: string | null
+}
+export interface TeacherRow extends ClassDims {
+  students: number; teacherId: string | null; teacher: string | null; designation: string | null; planWeeks: number; coveredWeeks: number
+}
+export interface ResultRow extends ClassDims {
+  teacher: string | null; state: 'Waiting' | 'Sent back' | 'Published' | 'Draft'; submittedTime: string | null; publishedTime: string | null
+  students: number; published: number; passed: number; failed: number
+}
 export interface CollectionRow extends DegreeDims { receiptDate: string; source: string; challanType: string | null; receipts: number; amount: number }
 export interface ReceivableRow extends SemesterDims, DegreeDims {
   challanType: string | null; challans: number; billed: number; received: number
@@ -73,6 +92,7 @@ export interface AttendanceRow {
 }
 
 export type Portion = 'summary' | 'registrations' | 'admissions' | 'collections' | 'receivables' | 'defaulters' | 'installments' | 'discounts'
+  | 'applications' | 'sections' | 'teachers' | 'results'
   | 'employees' | 'salaryStructure' | 'salarySheet' | 'attendance'
 
 function qs(values: Record<string, string | number | null | undefined>) {

@@ -13,6 +13,8 @@ export function usePortion<T>(portion: Portion, q: Query | null, reload: number)
 
 export const degreeKey = (r: { degreeId?: string | null; degreeCode: string | null; degree: string | null }) => r.degreeId ?? r.degreeCode ?? r.degree ?? ''
 export const degreeName = (r: { degreeCode: string | null; degree: string | null }) => nice(r.degree ?? r.degreeCode)
+/** The section of a class; one without a section is taught to the whole class. */
+export const sectionLabel = (r: { section: string | null }) => r.section ?? 'Whole class'
 export const monthKey = (iso: string) => `${iso.slice(0, 7)}-01`
 
 /** The most recent semester among the rows. Head counts are per semester, so "by degree" views use one semester, not the sum of all. */

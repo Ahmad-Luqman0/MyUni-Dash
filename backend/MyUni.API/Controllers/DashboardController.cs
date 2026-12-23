@@ -12,6 +12,7 @@ public sealed class DashboardController(DashboardDb db) : ControllerBase
     private static readonly HashSet<string> Portions = new(StringComparer.OrdinalIgnoreCase)
     {
         "Summary", "Registrations", "Admissions", "Collections", "Receivables", "Defaulters", "Installments", "Discounts",
+        "Applications", "Sections", "Teachers", "Results",
         "Employees", "SalaryStructure", "SalarySheet", "Attendance",
     };
 

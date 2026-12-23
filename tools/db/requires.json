@@ -31,7 +31,21 @@
  "UNIFeeInstallmentsDetail": ["Amount", "ChallanGUID", "FeeInstallmentId", "InstallmentStatus", "Month", "Status", "ValidityDate"],
  "UNIFeeTypes": ["Description", "Id"],
  "UNIStudentAnnounceDetails": ["DegreeId", "SemesterSessionId", "Status", "StudentsId"],
+ "UNIStudentSemesterRegistration": ["DegreeId", "Id", "SemseterStatusId", "StudentId"],
+ "UNIStudentSemesterRegistrationDetails": ["CourseId", "StudentSemesterRegistrationId"],
  "UNIStudents": ["AdmissionNumber", "BranchId", "CompletionDate", "DegreeId", "Id", "IsDegreeCompleted", "ShiftId", "Status", "StudentFullName"],
  "UNIStudentsChallan": ["BranchId", "ChallanDescription", "ChallanNo", "ChallanStatus", "ChallanTypeId", "CompanyId", "DegreeId", "DueDate", "FineAmount", "GovtFeeDiscountAmt", "Id", "NetChallanAmt", "ParentIdGuid", "RegisterInId", "SemesterSessionId", "Status", "StudentId", "TotalAmount", "TotalDiscountAmt", "TransDate", "ValidityDate"],
- "UNIStudentsRegistrations": ["BranchId", "CompanyId", "DegreeId", "RegisterInId", "SemesterNo", "SemesterSessionId", "Status", "StudentsId"]
+ "UNIStudentsRegistrations": ["BranchId", "CompanyId", "DegreeId", "RegisterInId", "SemesterNo", "SemesterSessionId", "Status", "StudentsId"],
+ "UNI_Course": ["Code", "Id", "LabCreditHours", "TheoryCreditHours", "Title", "TutorialCreditHours"],
+ "UNI_CoursePlan": ["Component", "CourseId", "DegreeId", "IsCovered", "RegisterInId", "SectionId", "SemesterNo"],
+ "UNI_GradeScale": ["Grade", "IsPass", "Status"],
+ "UNI_GradeSubmission": ["Component", "CourseId", "DegreeId", "RegisterInId", "ReviewedTime", "SectionId", "SemesterNo", "State", "SubmittedTime", "TeacherId"],
+ "UNI_Section": ["BranchId", "CourseId", "DegreeId", "Id", "Kind", "Name", "RegisterInId", "SetupId"],
+ "UNI_SectionSetup": ["BranchId", "Capacity", "DegreeId", "Id", "IntakeTermId", "MadeOn"],
+ "UNI_StudentCourseSection": ["ClassSemesterNo", "CourseId", "DegreeId", "IsRetake", "RegisterInId", "SectionId", "SemesterNo", "State", "StudentId"],
+ "UNI_StudentGrade": ["Component", "CourseId", "CreatedTime", "DegreeId", "Grade", "GradePoints", "IsPublished", "PublishedTime", "RegisterInId", "SemesterNo", "StudentId", "UpdatedTime"],
+ "UNI_StudentSection": ["DegreeId", "SectionId", "StudentId"],
+ "UNI_StudentsApplication": ["AdmissionStatus", "CreatedOn", "DegreeId", "Status", "StudentChallanId", "StudentId"],
+ "UNI_Teacher": ["BranchId", "Designation", "Id", "Name"],
+ "UNI_TeacherCourse": ["Component", "CourseId", "DegreeId", "RegisterInId", "SectionId", "SemesterNo", "TeacherId"]
 }

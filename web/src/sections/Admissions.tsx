@@ -1,11 +1,11 @@
-import type { AdmissionRow } from '../api'
+import type { AdmissionRow, ApplicationRow } from '../api'
 import { rollup, sum } from '../useData'
 import { count, countShort, pct, rs, rsShort } from '../format'
-import { BarList, Columns, Ledger, Tile } from '../components/charts'
+import { BarList, Columns, Ledger, SplitBar, Tile } from '../components/charts'
 import { C } from '../palette'
 import { DataTable, type Column } from '../components/DataTable'
 import { Card, Loadable } from '../components/ui'
-import { DegreeCell, Quiet, SectionSkeleton } from './shared'
+import { DegreeCell, LedgerSkeleton, Quiet, SectionSkeleton } from './shared'
 import { degreeKey, degreeName, usePortion, type SectionProps } from './helpers'
 
 const columns: Column<AdmissionRow>[] = [
@@ -19,7 +19,55 @@ const columns: Column<AdmissionRow>[] = [
   { key: 'fee', header: 'Announced fee', cell: (r) => rs(r.feeAmount), sort: (r) => r.feeAmount, align: 'right' },
 ]
 
-export function Admissions({ q, reload }: SectionProps) {
+/** Applications made on the student portal. They have no semester, so the strip above does not change them. */
+function OnlineApplications({ q, reload }: SectionProps) {
+  const state = usePortion<ApplicationRow>('applications', q, reload)
+  return (
+    <section aria-labelledby="online-applications" className="space-y-4 pt-2">
+      <header>
+        <h3 id="online-applications" className="text-xl font-semibold text-ink">Online applications</h3>
+        <p className="mt-0.5 text-sm text-ink-2">Made on the student portal, all semesters together. The dates filter goes by the day the student applied.</p>
+      </header>
+      <Loadable state={state} noun="online applications" isEmpty={() => false} skeleton={<LedgerSkeleton tiles={4} cols={4} />}>
+        {(rows) => {
+          const total = sum(rows, (r) => r.applications)
+          if (total === 0) return <Quiet>No online applications for the chosen dates, campus and degree.</Quiet>
+          const of = (d: ApplicationRow['decision']) => sum(rows.filter((r) => r.decision === d), (r) => r.applications)
+          const review = of('Under review'), confirmed = of('Confirmed'), rejected = of('Rejected')
+          const unpaid = rows.filter((r) => r.testFee === 'Unpaid'), unpaidCount = sum(unpaid, (r) => r.applications)
+          const share = (n: number) => `${pct(n, total)} of ${count(total)} ${total === 1 ? 'application' : 'applications'}`
+          return (
+            <div className="space-y-4">
+              <Ledger cols={4}>
+                <Tile label="Under review" value={count(review)} note={review > 0 ? 'Waiting for a decision' : 'Nothing is waiting'} />
+                <Tile label="Confirmed" value={count(confirmed)} note={share(confirmed)} />
+                <Tile label="Rejected" value={count(rejected)} note={share(rejected)} />
+                <Tile label="Unpaid test fee" value={count(unpaidCount)} note={`${rs(sum(unpaid, (r) => r.unpaidAmount))} to be paid`} alert={unpaidCount > 0} />
+              </Ledger>
+              <div className="grid gap-4 xl:grid-cols-2">
+                <Card title="Applications by degree" subtitle="The degree the student applied for">
+                  <BarList format={count} max={10} series={[{ label: 'Applications', color: C.s1 }]}
+                    rows={rollup(rows, degreeKey, ['applications']).map((g) => ({ key: g.key, label: degreeName(g.first), values: [g.applications] }))} />
+                </Card>
+                <Card title="Applications by decision">
+                  <SplitBar format={count} parts={[
+                    { label: 'Under review', value: review, color: C.s4 }, { label: 'Confirmed', value: confirmed, color: C.s3 }, { label: 'Rejected', value: rejected, color: C.bad },
+                  ]} />
+                </Card>
+              </div>
+            </div>
+          )
+        }}
+      </Loadable>
+    </section>
+  )
+}
+
+export function Admissions(props: SectionProps) {
+  return <div className="space-y-4"><Announced {...props} /><OnlineApplications {...props} /></div>
+}
+
+function Announced({ q, reload }: SectionProps) {
   const state = usePortion<AdmissionRow>('admissions', q, reload)
   return (
     <Loadable state={state} noun="admissions" skeleton={<SectionSkeleton />}>

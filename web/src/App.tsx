@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
-import { AlarmClock, BadgePercent, Banknote, CalendarCheck, CalendarClock, FlaskConical, GraduationCap, IdCard, LayoutDashboard, ReceiptText, Scale, UserPlus, WalletCards } from 'lucide-react'
+import { AlarmClock, BadgePercent, Banknote, CalendarCheck, CalendarClock, ClipboardCheck, FlaskConical, GraduationCap, IdCard, LayoutDashboard, Presentation, ReceiptText, Scale, UserPlus, UsersRound, WalletCards } from 'lucide-react'
 import { SAMPLE_MODE, urls, type Branch, type Company, type Degree, type Department, type EmployeeDepartment, type Faculty, type Query, type Semester } from './api'
 import { useData } from './useData'
 import { Rail, type NavItem } from './components/Rail'
@@ -11,6 +11,9 @@ import { type SectionProps } from './sections/helpers'
 import { Overview } from './sections/Overview'
 import { Students } from './sections/Students'
 import { Admissions } from './sections/Admissions'
+import { Sections } from './sections/Sections'
+import { Teachers } from './sections/Teachers'
+import { Results } from './sections/Results'
 import { Collections } from './sections/Collections'
 import { Receivables } from './sections/Receivables'
 import { Defaulters } from './sections/Defaulters'
@@ -26,7 +29,10 @@ interface SectionDef extends NavItem { title: string; blurb: string; view: Compo
 const SECTIONS: SectionDef[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard, view: Overview, title: 'Overview', blurb: 'Students, admissions and fee money at a glance.' },
   { id: 'students', label: 'Students', icon: GraduationCap, view: Students, title: 'Students', blurb: 'Who is registered, in which degree, semester and shift.' },
-  { id: 'admissions', label: 'Admissions', icon: UserPlus, view: Admissions, title: 'Admissions', blurb: 'Seats announced and how many of them were filled.' },
+  { id: 'admissions', label: 'Admissions', icon: UserPlus, view: Admissions, title: 'Admissions', blurb: 'Seats announced, how many were filled, and the online applications.' },
+  { id: 'sections', label: 'Sections', icon: UsersRound, view: Sections, title: 'Sections', blurb: 'Students and free seats in each section, and who has no section.' },
+  { id: 'teachers', label: 'Teachers', icon: Presentation, view: Teachers, title: 'Teachers', blurb: 'Who teaches each course, which courses have no teacher, and course plan progress.' },
+  { id: 'results', label: 'Results', icon: ClipboardCheck, view: Results, title: 'Results', blurb: 'Final grades waiting for approval, published grades, and how many passed.' },
   { id: 'collections', label: 'Collections', icon: ReceiptText, view: Collections, title: 'Collections', blurb: 'Money actually received, by day, source and degree.' },
   { id: 'receivables', label: 'Receivables', icon: Scale, view: Receivables, title: 'Receivables', blurb: 'Total challan amount, what has been paid and what is still unpaid.' },
   { id: 'defaulters', label: 'Defaulters', icon: AlarmClock, view: Defaulters, title: 'Defaulters', blurb: 'Students whose fee is unpaid past its due date.' },

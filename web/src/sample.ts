@@ -4,8 +4,8 @@
  * chosen filters. A seeded generator keeps the numbers the same between reloads. Loaded on demand; never in a build.
  */
 import type {
-  AdmissionRow, Branch, CollectionRow, Company, DefaulterRow, Degree, Department, DiscountRow, Faculty,
-  InstallmentRow, ReceivableRow, RegistrationRow, Semester, SummaryRow,
+  AdmissionRow, ApplicationRow, Branch, CollectionRow, Company, DefaulterRow, Degree, Department, DiscountRow, Faculty,
+  InstallmentRow, ReceivableRow, RegistrationRow, ResultRow, SectionRow, Semester, SummaryRow, TeacherRow,
 } from './api'
 import { sampleEmployeeDepartments, sampleEmployees, sampleSalaryStructure } from './sampleStaff'
 import { sampleAttendance, sampleSalarySheet } from './samplePayroll'
@@ -243,6 +243,34 @@ for (const r of recs) {
 }
 
 // ---- answering a request -------------------------------------------------------------------------------------------
+// ---- sections, teachers, results and online applications -------------------------------------------------------------
+interface Cls extends Dim { sem: number; row: Omit<TeacherRow, keyof ReturnType<typeof degreeDims> | keyof ReturnType<typeof semDims>>; result: Pick<ResultRow, 'state' | 'submittedTime' | 'publishedTime' | 'published' | 'passed' | 'failed'> | null }
+interface Sec extends Dim { sem: number; row: Pick<SectionRow, 'rowKind' | 'sectionId' | 'section' | 'seats' | 'students' | 'freeSeats' | 'sectionsMade'> }
+interface App extends Dim { date: Date; decision: ApplicationRow['decision']; testFee: string }
+const clss: Cls[] = [], secs: Sec[] = [], apps: App[] = []
+const COURSES = [['101', 'Introduction to the subject'], ['203', 'Methods and practice'], ['305', 'Applied project']] as const
+regs.filter((r) => r.sem === LAST_SEM && r.programType === 'Morning' && r.semesterNo <= 3).forEach((r, n) => {
+  const dim = { deg: r.deg, branch: r.branch, sem: r.sem }, groups = Math.max(1, Math.ceil(r.students / 50))
+  for (let g = 0; g < groups; g++) {
+    const section = 'ABCDEFGH'[g % 8], students = Math.floor(r.students / groups) + (g < r.students % groups ? 1 : 0)
+    secs.push({ ...dim, row: { rowKind: 'Main', sectionId: guid(8, n * 10 + g + 1), section, seats: 50, students, freeSeats: 50 - students, sectionsMade: true } })
+    const [no, course] = COURSES[r.semesterNo % COURSES.length], t = Math.floor(rnd() * 40)
+    const has = rnd() < 0.86, planWeeks = has && rnd() < 0.8 ? 16 : 0
+    const state = weighted<ResultRow['state']>([['Published', 60], ['Waiting', 18], ['Draft', 16], ['Sent back', 6]])
+    const published = state === 'Published' ? students : 0, failed = Math.round(published * between(0.02, 0.2))
+    clss.push({ ...dim,
+      row: { semesterNo: r.semesterNo, courseId: guid(7, r.deg * 10 + (r.semesterNo % 3) + 1), courseCode: `${DEGREES[r.deg].code} ${no}`, course, part: 'Theory', section, students,
+        teacherId: has ? guid(9, t + 1) : null, teacher: has ? `${FIRST[t % FIRST.length]} ${LAST[(t * 5) % LAST.length]}` : null, designation: has ? 'Lecturer' : null, planWeeks, coveredWeeks: planWeeks ? Math.floor(between(5, 14)) : 0 },
+      result: has && rnd() < 0.7 ? { state, submittedTime: iso(TODAY), publishedTime: published ? iso(TODAY) : null, published, passed: published - failed, failed } : null })
+  }
+  if (rnd() < 0.2) secs.push({ ...dim, row: { rowKind: 'None', sectionId: null, section: null, seats: null, students: 1 + Math.floor(rnd() * 6), freeSeats: 0, sectionsMade: rnd() < 0.7 } })
+})
+for (let i = 0; i < 640; i++) {
+  const deg = Math.floor(rnd() * DEGREES.length), decision = weighted<ApplicationRow['decision']>([['Under review', 24], ['Confirmed', 62], ['Rejected', 14]])
+  apps.push({ deg, branch: pick(DEGREES[deg].branches), date: new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - Math.floor(rnd() * 150)), decision,
+    testFee: weighted([['Paid', decision === 'Confirmed' ? 95 : 55], ['Unpaid', decision === 'Confirmed' ? 3 : 35], ['Expired', 6]]) })
+}
+
 interface Q { branchId: number; facultyId: string; departmentId: number; degreeId: string; semesterId: string; start: Date | null; end: Date | null }
 
 function parse(p: URLSearchParams): Q {
@@ -330,6 +358,24 @@ function discounts(q: Q): DiscountRow[] {
     (g, r) => { g.students += r.students; g.amount += r.amount })
 }
 
+function classes(q: Q): TeacherRow[] {
+  return clss.filter((r) => pass(r, q)).map((r) => ({ ...semDims(r.sem), ...degreeDims(r.deg), ...r.row }))
+}
+function results(q: Q): ResultRow[] {
+  return clss.filter((r) => r.result && pass(r, q)).map((r) => {
+    const { semesterNo, courseId, courseCode, course, part, section, teacher, students } = r.row
+    return { ...semDims(r.sem), ...degreeDims(r.deg), semesterNo, courseId, courseCode, course, part, section, teacher, students, ...r.result! }
+  })
+}
+function sections(q: Q): SectionRow[] {
+  return secs.filter((r) => pass(r, q)).map((r) => ({ ...semDims(r.sem), ...degreeDims(r.deg), courseCode: null, course: null, ...r.row }))
+}
+function applications(q: Q): ApplicationRow[] {
+  return grain(apps.filter((r) => pass(r, { ...q, semesterId: '' })), (r) => `${r.deg}|${r.decision}|${r.testFee}`,
+    (r) => ({ ...degreeDims(r.deg), decision: r.decision, testFee: r.testFee, applications: 1, unpaidAmount: r.testFee === 'Unpaid' ? 200 : 0 }),
+    (g, r) => { g.applications += 1; g.unpaidAmount += r.testFee === 'Unpaid' ? 200 : 0 })
+}
+
 function summary(q: Q): SummaryRow[] {
   const total = <T,>(xs: T[], f: (x: T) => number) => xs.reduce((a, x) => a + f(x), 0)
   const r = regs.filter((x) => pass(x, q))
@@ -378,6 +424,10 @@ export function sampleResponse(url: string): unknown {
     case 'dashboard/summary': return summary(q)
     case 'dashboard/registrations': return registrations(q)
     case 'dashboard/admissions': return admissions(q)
+    case 'dashboard/applications': return applications(q)
+    case 'dashboard/sections': return sections(q)
+    case 'dashboard/teachers': return classes(q)
+    case 'dashboard/results': return results(q)
     case 'dashboard/collections': return collections(q)
     case 'dashboard/receivables': return receivables(q)
     case 'dashboard/defaulters': return defaulters(q)

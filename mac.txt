@@ -1,4 +1,4 @@
--- MYUNI DASHBOARD: 13 procedures, one for the filter lists and one per tab of the dashboard (dbo.Dashboard_MyUni_*).
+-- MYUNI DASHBOARD: 17 procedures, one for the filter lists and one per tab of the dashboard (dbo.Dashboard_MyUni_*).
 -- They only read the ERP tables: they call no other procedure and change no table.
 -- Safe to run again: it drops and re-creates only these procedures.
 -- For DBeaver (Mac), without GO lines. Run it: open in DBeaver, then Execute SQL Script (Option+X),
@@ -56,16 +56,38 @@ FROM (VALUES
         (N''UNIFeeInstallments'', N''StudentId''), (N''UNIFeeInstallmentsDetail'', N''Amount''), (N''UNIFeeInstallmentsDetail'', N''ChallanGUID''), (N''UNIFeeInstallmentsDetail'', N''FeeInstallmentId''),
         (N''UNIFeeInstallmentsDetail'', N''InstallmentStatus''), (N''UNIFeeInstallmentsDetail'', N''Month''), (N''UNIFeeInstallmentsDetail'', N''Status''), (N''UNIFeeInstallmentsDetail'', N''ValidityDate''),
         (N''UNIFeeTypes'', N''Description''), (N''UNIFeeTypes'', N''Id''), (N''UNIStudentAnnounceDetails'', N''DegreeId''), (N''UNIStudentAnnounceDetails'', N''SemesterSessionId''),
-        (N''UNIStudentAnnounceDetails'', N''Status''), (N''UNIStudentAnnounceDetails'', N''StudentsId''), (N''UNIStudents'', N''AdmissionNumber''), (N''UNIStudents'', N''BranchId''),
-        (N''UNIStudents'', N''CompletionDate''), (N''UNIStudents'', N''DegreeId''), (N''UNIStudents'', N''Id''), (N''UNIStudents'', N''IsDegreeCompleted''),
-        (N''UNIStudents'', N''ShiftId''), (N''UNIStudents'', N''Status''), (N''UNIStudents'', N''StudentFullName''), (N''UNIStudentsChallan'', N''BranchId''),
-        (N''UNIStudentsChallan'', N''ChallanDescription''), (N''UNIStudentsChallan'', N''ChallanNo''), (N''UNIStudentsChallan'', N''ChallanStatus''), (N''UNIStudentsChallan'', N''ChallanTypeId''),
-        (N''UNIStudentsChallan'', N''CompanyId''), (N''UNIStudentsChallan'', N''DegreeId''), (N''UNIStudentsChallan'', N''DueDate''), (N''UNIStudentsChallan'', N''FineAmount''),
-        (N''UNIStudentsChallan'', N''GovtFeeDiscountAmt''), (N''UNIStudentsChallan'', N''Id''), (N''UNIStudentsChallan'', N''NetChallanAmt''), (N''UNIStudentsChallan'', N''ParentIdGuid''),
-        (N''UNIStudentsChallan'', N''RegisterInId''), (N''UNIStudentsChallan'', N''SemesterSessionId''), (N''UNIStudentsChallan'', N''Status''), (N''UNIStudentsChallan'', N''StudentId''),
-        (N''UNIStudentsChallan'', N''TotalAmount''), (N''UNIStudentsChallan'', N''TotalDiscountAmt''), (N''UNIStudentsChallan'', N''TransDate''), (N''UNIStudentsChallan'', N''ValidityDate''),
-        (N''UNIStudentsRegistrations'', N''BranchId''), (N''UNIStudentsRegistrations'', N''CompanyId''), (N''UNIStudentsRegistrations'', N''DegreeId''), (N''UNIStudentsRegistrations'', N''RegisterInId''),
-        (N''UNIStudentsRegistrations'', N''SemesterNo''), (N''UNIStudentsRegistrations'', N''SemesterSessionId''), (N''UNIStudentsRegistrations'', N''Status''), (N''UNIStudentsRegistrations'', N''StudentsId'')
+        (N''UNIStudentAnnounceDetails'', N''Status''), (N''UNIStudentAnnounceDetails'', N''StudentsId''), (N''UNIStudentSemesterRegistration'', N''DegreeId''), (N''UNIStudentSemesterRegistration'', N''Id''),
+        (N''UNIStudentSemesterRegistration'', N''SemseterStatusId''), (N''UNIStudentSemesterRegistration'', N''StudentId''), (N''UNIStudentSemesterRegistrationDetails'', N''CourseId''), (N''UNIStudentSemesterRegistrationDetails'', N''StudentSemesterRegistrationId''),
+        (N''UNIStudents'', N''AdmissionNumber''), (N''UNIStudents'', N''BranchId''), (N''UNIStudents'', N''CompletionDate''), (N''UNIStudents'', N''DegreeId''),
+        (N''UNIStudents'', N''Id''), (N''UNIStudents'', N''IsDegreeCompleted''), (N''UNIStudents'', N''ShiftId''), (N''UNIStudents'', N''Status''),
+        (N''UNIStudents'', N''StudentFullName''), (N''UNIStudentsChallan'', N''BranchId''), (N''UNIStudentsChallan'', N''ChallanDescription''), (N''UNIStudentsChallan'', N''ChallanNo''),
+        (N''UNIStudentsChallan'', N''ChallanStatus''), (N''UNIStudentsChallan'', N''ChallanTypeId''), (N''UNIStudentsChallan'', N''CompanyId''), (N''UNIStudentsChallan'', N''DegreeId''),
+        (N''UNIStudentsChallan'', N''DueDate''), (N''UNIStudentsChallan'', N''FineAmount''), (N''UNIStudentsChallan'', N''GovtFeeDiscountAmt''), (N''UNIStudentsChallan'', N''Id''),
+        (N''UNIStudentsChallan'', N''NetChallanAmt''), (N''UNIStudentsChallan'', N''ParentIdGuid''), (N''UNIStudentsChallan'', N''RegisterInId''), (N''UNIStudentsChallan'', N''SemesterSessionId''),
+        (N''UNIStudentsChallan'', N''Status''), (N''UNIStudentsChallan'', N''StudentId''), (N''UNIStudentsChallan'', N''TotalAmount''), (N''UNIStudentsChallan'', N''TotalDiscountAmt''),
+        (N''UNIStudentsChallan'', N''TransDate''), (N''UNIStudentsChallan'', N''ValidityDate''), (N''UNIStudentsRegistrations'', N''BranchId''), (N''UNIStudentsRegistrations'', N''CompanyId''),
+        (N''UNIStudentsRegistrations'', N''DegreeId''), (N''UNIStudentsRegistrations'', N''RegisterInId''), (N''UNIStudentsRegistrations'', N''SemesterNo''), (N''UNIStudentsRegistrations'', N''SemesterSessionId''),
+        (N''UNIStudentsRegistrations'', N''Status''), (N''UNIStudentsRegistrations'', N''StudentsId''), (N''UNI_Course'', N''Code''), (N''UNI_Course'', N''Id''),
+        (N''UNI_Course'', N''LabCreditHours''), (N''UNI_Course'', N''TheoryCreditHours''), (N''UNI_Course'', N''Title''), (N''UNI_Course'', N''TutorialCreditHours''),
+        (N''UNI_CoursePlan'', N''Component''), (N''UNI_CoursePlan'', N''CourseId''), (N''UNI_CoursePlan'', N''DegreeId''), (N''UNI_CoursePlan'', N''IsCovered''),
+        (N''UNI_CoursePlan'', N''RegisterInId''), (N''UNI_CoursePlan'', N''SectionId''), (N''UNI_CoursePlan'', N''SemesterNo''), (N''UNI_GradeScale'', N''Grade''),
+        (N''UNI_GradeScale'', N''IsPass''), (N''UNI_GradeScale'', N''Status''), (N''UNI_GradeSubmission'', N''Component''), (N''UNI_GradeSubmission'', N''CourseId''),
+        (N''UNI_GradeSubmission'', N''DegreeId''), (N''UNI_GradeSubmission'', N''RegisterInId''), (N''UNI_GradeSubmission'', N''ReviewedTime''), (N''UNI_GradeSubmission'', N''SectionId''),
+        (N''UNI_GradeSubmission'', N''SemesterNo''), (N''UNI_GradeSubmission'', N''State''), (N''UNI_GradeSubmission'', N''SubmittedTime''), (N''UNI_GradeSubmission'', N''TeacherId''),
+        (N''UNI_Section'', N''BranchId''), (N''UNI_Section'', N''CourseId''), (N''UNI_Section'', N''DegreeId''), (N''UNI_Section'', N''Id''),
+        (N''UNI_Section'', N''Kind''), (N''UNI_Section'', N''Name''), (N''UNI_Section'', N''RegisterInId''), (N''UNI_Section'', N''SetupId''),
+        (N''UNI_SectionSetup'', N''BranchId''), (N''UNI_SectionSetup'', N''Capacity''), (N''UNI_SectionSetup'', N''DegreeId''), (N''UNI_SectionSetup'', N''Id''),
+        (N''UNI_SectionSetup'', N''IntakeTermId''), (N''UNI_SectionSetup'', N''MadeOn''), (N''UNI_StudentCourseSection'', N''ClassSemesterNo''), (N''UNI_StudentCourseSection'', N''CourseId''),
+        (N''UNI_StudentCourseSection'', N''DegreeId''), (N''UNI_StudentCourseSection'', N''IsRetake''), (N''UNI_StudentCourseSection'', N''RegisterInId''), (N''UNI_StudentCourseSection'', N''SectionId''),
+        (N''UNI_StudentCourseSection'', N''SemesterNo''), (N''UNI_StudentCourseSection'', N''State''), (N''UNI_StudentCourseSection'', N''StudentId''), (N''UNI_StudentGrade'', N''Component''),
+        (N''UNI_StudentGrade'', N''CourseId''), (N''UNI_StudentGrade'', N''CreatedTime''), (N''UNI_StudentGrade'', N''DegreeId''), (N''UNI_StudentGrade'', N''Grade''),
+        (N''UNI_StudentGrade'', N''GradePoints''), (N''UNI_StudentGrade'', N''IsPublished''), (N''UNI_StudentGrade'', N''PublishedTime''), (N''UNI_StudentGrade'', N''RegisterInId''),
+        (N''UNI_StudentGrade'', N''SemesterNo''), (N''UNI_StudentGrade'', N''StudentId''), (N''UNI_StudentGrade'', N''UpdatedTime''), (N''UNI_StudentSection'', N''DegreeId''),
+        (N''UNI_StudentSection'', N''SectionId''), (N''UNI_StudentSection'', N''StudentId''), (N''UNI_StudentsApplication'', N''AdmissionStatus''), (N''UNI_StudentsApplication'', N''CreatedOn''),
+        (N''UNI_StudentsApplication'', N''DegreeId''), (N''UNI_StudentsApplication'', N''Status''), (N''UNI_StudentsApplication'', N''StudentChallanId''), (N''UNI_StudentsApplication'', N''StudentId''),
+        (N''UNI_Teacher'', N''BranchId''), (N''UNI_Teacher'', N''Designation''), (N''UNI_Teacher'', N''Id''), (N''UNI_Teacher'', N''Name''),
+        (N''UNI_TeacherCourse'', N''Component''), (N''UNI_TeacherCourse'', N''CourseId''), (N''UNI_TeacherCourse'', N''DegreeId''), (N''UNI_TeacherCourse'', N''RegisterInId''),
+        (N''UNI_TeacherCourse'', N''SectionId''), (N''UNI_TeacherCourse'', N''SemesterNo''), (N''UNI_TeacherCourse'', N''TeacherId'')
      ) R(Obj, Col)
 WHERE COL_LENGTH(N''dbo.'' + R.Obj, R.Col) IS NULL;
 IF @Missing <> N''''
@@ -1194,5 +1216,417 @@ BEGIN
       AND (ISNULL(@DepartmentId, 0) = 0 OR E.DepartmentId = @DepartmentId)
     GROUP BY DATEFROMPARTS(YEAR(A.[Month]), MONTH(A.[Month]), 1), DP.[Description], B.[Description]
     ORDER BY 1, DP.[Description]
+    OPTION (RECOMPILE);   -- plan for the filters actually chosen
+END');
+
+-- 14. Dashboard_MyUni_Sections: students and seats of each section, and the students without a section (Sections tab).
+-- RowKind: Main = a section of an intake, which carries on from semester to semester; Repeat = a class made for students who
+-- take a course again (it has no seat limit); None = registered students of a degree who are in no section.
+-- A main section is in view when it was made for a semester in view, or one of its students is registered in one.
+-- None: SectionsMade 0 means the student's intake is not split into sections (taught as one class).
+DROP PROCEDURE IF EXISTS dbo.Dashboard_MyUni_Sections;
+EXEC (N'CREATE PROCEDURE dbo.Dashboard_MyUni_Sections
+    @CompanyId    INT              = NULL,
+    @BranchId     INT              = NULL,   -- NULL or 0 = all
+    @FacultyId    UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @DepartmentId INT              = NULL,   -- NULL or 0 = all
+    @DegreeId     UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @SemesterId   UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @StartDate    DATE             = NULL,   -- NULL = no limit
+    @EndDate      DATE             = NULL    -- whole day included; NULL = no limit
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @From     DATE = ISNULL(@StartDate, ''19000101'');
+    DECLARE @To       DATE = DATEADD(DAY, 1, ISNULL(@EndDate, ''99991230''));
+    DECLARE @AllDates BIT  = CASE WHEN @StartDate IS NULL AND @EndDate IS NULL THEN 1 ELSE 0 END;
+    ;WITH Deg AS (
+        SELECT UD.Id, UD.DegreeCode, UD.DegreeName, UD.Status, D.[Description] AS Department, FA.Faculty
+        FROM UNIDegree UD WITH (NOLOCK)
+        LEFT JOIN Departments D WITH (NOLOCK) ON D.Id = UD.DepartmentId
+        OUTER APPLY (SELECT TOP 1 F.[Description] AS Faculty
+                     FROM FacultyDetails FD WITH (NOLOCK)
+                     JOIN Faculty F WITH (NOLOCK) ON F.FacultyGUID = FD.FacultyGUID
+                     WHERE FD.DepartmentId = UD.DepartmentId
+                     ORDER BY F.[Description]) FA
+        WHERE UD.CompanyId = @CompanyId
+          AND (@DegreeId IS NULL OR UD.Id = @DegreeId)
+          AND (ISNULL(@DepartmentId, 0) = 0 OR UD.DepartmentId = @DepartmentId)
+          AND (@FacultyId IS NULL OR EXISTS (SELECT 1 FROM FacultyDetails FD2 WITH (NOLOCK)
+                                             WHERE FD2.DepartmentId = UD.DepartmentId AND FD2.FacultyGUID = @FacultyId))
+    ),
+    -- Sem: the semesters the dates select. A semester is taken to run from its start until the next semester of the
+    -- company starts (or to its own end date when that is later), and the latest one has no end. So the gaps between
+    -- semesters, and a semester stored with a one-day span, still belong to a semester.
+    Sem AS (
+        SELECT SD.Id
+        FROM UNIAcademicYearSemesterDetails SD WITH (NOLOCK)
+        JOIN UNIAcademicCalender AC WITH (NOLOCK) ON AC.Id = SD.AcademicCalenderId AND AC.CompanyId = @CompanyId
+        OUTER APPLY (SELECT MIN(N.StartDate) AS NextStart
+                     FROM UNIAcademicYearSemesterDetails N WITH (NOLOCK)
+                     JOIN UNIAcademicCalender NC WITH (NOLOCK) ON NC.Id = N.AcademicCalenderId AND NC.CompanyId = @CompanyId
+                     WHERE N.StartDate > SD.StartDate) NX
+        WHERE SD.StartDate < @To
+          AND CASE WHEN NX.NextStart IS NULL THEN CAST(''99991231'' AS DATE)
+                   WHEN SD.EndDate > DATEADD(DAY, -1, NX.NextStart) THEN SD.EndDate
+                   ELSE DATEADD(DAY, -1, NX.NextStart) END >= @From
+    ),
+    -- Reg: the active registrations in view, of active students.
+    Reg AS (
+        SELECT R.StudentsId, R.DegreeId, R.RegisterInId, R.SemesterSessionId, S.BranchId,
+               ROW_NUMBER() OVER (PARTITION BY R.StudentsId, R.DegreeId ORDER BY T.StartDate DESC, R.SemesterNo DESC) AS Latest
+        FROM UNIStudentsRegistrations R WITH (NOLOCK)
+        JOIN UNIStudents S WITH (NOLOCK) ON S.Id = R.StudentsId AND S.Status = 1
+        LEFT JOIN UNIAcademicYearSemesterDetails T WITH (NOLOCK) ON T.Id = R.RegisterInId
+        WHERE R.Status = 1
+          AND R.DegreeId IN (SELECT Id FROM Deg)
+          AND (ISNULL(@BranchId, 0) = 0 OR S.BranchId = @BranchId)
+          AND (@SemesterId IS NULL OR R.RegisterInId = @SemesterId)
+          AND (@AllDates = 1 OR R.RegisterInId IN (SELECT Id FROM Sem))
+    ),
+    SecRow AS (
+        SELECT ''Main'' AS RowKind, X.Id AS SectionId, X.[Name] AS Section, ST.DegreeId, ST.IntakeTermId AS SemesterId,
+               CAST(NULL AS UNIQUEIDENTIFIER) AS CourseId, ST.Capacity AS Seats, ISNULL(P.Students, 0) AS Students,
+               CAST(1 AS BIT) AS SectionsMade
+        FROM UNI_Section X WITH (NOLOCK)
+        JOIN UNI_SectionSetup ST WITH (NOLOCK) ON ST.Id = X.SetupId AND ST.MadeOn IS NOT NULL
+        OUTER APPLY (SELECT COUNT(*) AS Students FROM UNI_StudentSection SS WITH (NOLOCK) WHERE SS.SectionId = X.Id) P
+        WHERE X.Kind = 1
+          AND ST.DegreeId IN (SELECT Id FROM Deg)
+          AND (ISNULL(@BranchId, 0) = 0 OR ST.BranchId = @BranchId)
+          AND (((@SemesterId IS NULL OR ST.IntakeTermId = @SemesterId) AND (@AllDates = 1 OR ST.IntakeTermId IN (SELECT Id FROM Sem)))
+               OR EXISTS (SELECT 1 FROM UNI_StudentSection SS WITH (NOLOCK)
+                          JOIN Reg R ON R.StudentsId = SS.StudentId AND R.DegreeId = SS.DegreeId
+                          WHERE SS.SectionId = X.Id))
+        UNION ALL
+        SELECT ''Repeat'', X.Id, X.[Name], X.DegreeId, X.RegisterInId, X.CourseId, NULL, ISNULL(P.Students, 0), CAST(1 AS BIT)
+        FROM UNI_Section X WITH (NOLOCK)
+        OUTER APPLY (SELECT COUNT(DISTINCT C.StudentId) AS Students FROM UNI_StudentCourseSection C WITH (NOLOCK) WHERE C.SectionId = X.Id) P
+        WHERE X.Kind = 2
+          AND X.DegreeId IN (SELECT Id FROM Deg)
+          AND (ISNULL(@BranchId, 0) = 0 OR X.BranchId = @BranchId)
+          AND (@SemesterId IS NULL OR X.RegisterInId = @SemesterId)
+          AND (@AllDates = 1 OR X.RegisterInId IN (SELECT Id FROM Sem))
+        UNION ALL
+        -- Each student once, in the latest of their semesters in view.
+        SELECT ''None'', NULL, NULL, R.DegreeId, R.RegisterInId, NULL, NULL, COUNT(*), M.Made
+        FROM Reg R
+        CROSS APPLY (SELECT CAST(CASE WHEN EXISTS (SELECT 1 FROM UNI_SectionSetup ST WITH (NOLOCK)
+                                                   WHERE ST.DegreeId = R.DegreeId AND ST.IntakeTermId = R.SemesterSessionId
+                                                     AND ST.MadeOn IS NOT NULL AND (R.BranchId IS NULL OR ST.BranchId = R.BranchId))
+                                      THEN 1 ELSE 0 END AS BIT) AS Made) M
+        WHERE R.Latest = 1
+          AND NOT EXISTS (SELECT 1 FROM UNI_StudentSection SS WITH (NOLOCK)
+                          WHERE SS.StudentId = R.StudentsId AND SS.DegreeId = R.DegreeId AND SS.SectionId IS NOT NULL)
+        GROUP BY R.DegreeId, R.RegisterInId, M.Made
+    )
+    SELECT W.RowKind, W.SectionId, W.Section, T.Id AS SemesterId, T.Code AS Semester, T.StartDate AS SemesterStart,
+           G.Id AS DegreeId, G.DegreeCode, G.DegreeName AS Degree, G.Department, G.Faculty,
+           C.Code AS CourseCode, C.Title AS Course, W.Seats, W.Students,
+           CASE WHEN W.Seats > W.Students THEN W.Seats - W.Students ELSE 0 END AS FreeSeats, W.SectionsMade
+    FROM SecRow W
+    JOIN Deg G ON G.Id = W.DegreeId
+    LEFT JOIN UNIAcademicYearSemesterDetails T WITH (NOLOCK) ON T.Id = W.SemesterId
+    LEFT JOIN UNI_Course C WITH (NOLOCK) ON C.Id = W.CourseId
+    ORDER BY G.DegreeName, W.RowKind, W.Section
+    OPTION (RECOMPILE);   -- plan for the filters actually chosen
+END');
+
+-- 15. Dashboard_MyUni_Teachers: every class with its teacher and course plan progress (Teachers tab).
+-- One row per class part: a course's theory or lab, taught to one section (Section NULL = the whole class). Teacher NULL = nobody
+-- is assigned. A part exists when the course has hours for it; tutorial hours belong to the theory.
+-- Classes come from the sections of the registered courses; for registrations older than sections, from the courses ticked in SMS.
+-- A registration with neither is not counted here: the Sections tab shows those students as without a section.
+-- PlanWeeks / CoveredWeeks: weeks of the course plan the teacher wrote, and those marked as covered.
+DROP PROCEDURE IF EXISTS dbo.Dashboard_MyUni_Teachers;
+EXEC (N'CREATE PROCEDURE dbo.Dashboard_MyUni_Teachers
+    @CompanyId    INT              = NULL,
+    @BranchId     INT              = NULL,   -- NULL or 0 = all
+    @FacultyId    UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @DepartmentId INT              = NULL,   -- NULL or 0 = all
+    @DegreeId     UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @SemesterId   UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @StartDate    DATE             = NULL,   -- NULL = no limit
+    @EndDate      DATE             = NULL    -- whole day included; NULL = no limit
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @From     DATE = ISNULL(@StartDate, ''19000101'');
+    DECLARE @To       DATE = DATEADD(DAY, 1, ISNULL(@EndDate, ''99991230''));
+    DECLARE @AllDates BIT  = CASE WHEN @StartDate IS NULL AND @EndDate IS NULL THEN 1 ELSE 0 END;
+    ;WITH Deg AS (
+        SELECT UD.Id, UD.DegreeCode, UD.DegreeName, UD.Status, D.[Description] AS Department, FA.Faculty
+        FROM UNIDegree UD WITH (NOLOCK)
+        LEFT JOIN Departments D WITH (NOLOCK) ON D.Id = UD.DepartmentId
+        OUTER APPLY (SELECT TOP 1 F.[Description] AS Faculty
+                     FROM FacultyDetails FD WITH (NOLOCK)
+                     JOIN Faculty F WITH (NOLOCK) ON F.FacultyGUID = FD.FacultyGUID
+                     WHERE FD.DepartmentId = UD.DepartmentId
+                     ORDER BY F.[Description]) FA
+        WHERE UD.CompanyId = @CompanyId
+          AND (@DegreeId IS NULL OR UD.Id = @DegreeId)
+          AND (ISNULL(@DepartmentId, 0) = 0 OR UD.DepartmentId = @DepartmentId)
+          AND (@FacultyId IS NULL OR EXISTS (SELECT 1 FROM FacultyDetails FD2 WITH (NOLOCK)
+                                             WHERE FD2.DepartmentId = UD.DepartmentId AND FD2.FacultyGUID = @FacultyId))
+    ),
+    -- Sem: the semesters the dates select. A semester is taken to run from its start until the next semester of the
+    -- company starts (or to its own end date when that is later), and the latest one has no end. So the gaps between
+    -- semesters, and a semester stored with a one-day span, still belong to a semester.
+    Sem AS (
+        SELECT SD.Id
+        FROM UNIAcademicYearSemesterDetails SD WITH (NOLOCK)
+        JOIN UNIAcademicCalender AC WITH (NOLOCK) ON AC.Id = SD.AcademicCalenderId AND AC.CompanyId = @CompanyId
+        OUTER APPLY (SELECT MIN(N.StartDate) AS NextStart
+                     FROM UNIAcademicYearSemesterDetails N WITH (NOLOCK)
+                     JOIN UNIAcademicCalender NC WITH (NOLOCK) ON NC.Id = N.AcademicCalenderId AND NC.CompanyId = @CompanyId
+                     WHERE N.StartDate > SD.StartDate) NX
+        WHERE SD.StartDate < @To
+          AND CASE WHEN NX.NextStart IS NULL THEN CAST(''99991231'' AS DATE)
+                   WHEN SD.EndDate > DATEADD(DAY, -1, NX.NextStart) THEN SD.EndDate
+                   ELSE DATEADD(DAY, -1, NX.NextStart) END >= @From
+    ),
+    -- Reg: the active registrations in view, of active students.
+    Reg AS (
+        SELECT DISTINCT R.StudentsId, R.DegreeId, R.RegisterInId, R.SemesterNo
+        FROM UNIStudentsRegistrations R WITH (NOLOCK)
+        JOIN UNIStudents S WITH (NOLOCK) ON S.Id = R.StudentsId AND S.Status = 1
+        WHERE R.Status = 1
+          AND R.DegreeId IN (SELECT Id FROM Deg)
+          AND (ISNULL(@BranchId, 0) = 0 OR S.BranchId = @BranchId)
+          AND (@SemesterId IS NULL OR R.RegisterInId = @SemesterId)
+          AND (@AllDates = 1 OR R.RegisterInId IN (SELECT Id FROM Sem))
+    ),
+    -- Placed: classes of the registered courses. State 2 (section not chosen yet) is no class.
+    Placed AS (
+        SELECT C.DegreeId, C.RegisterInId, C.ClassSemesterNo AS SemesterNo, C.CourseId, C.SectionId, COUNT(DISTINCT C.StudentId) AS Students
+        FROM UNI_StudentCourseSection C WITH (NOLOCK)
+        JOIN Reg R ON R.StudentsId = C.StudentId AND R.DegreeId = C.DegreeId AND R.RegisterInId = C.RegisterInId AND R.SemesterNo = C.SemesterNo
+        WHERE C.State <> 2
+        GROUP BY C.DegreeId, C.RegisterInId, C.ClassSemesterNo, C.CourseId, C.SectionId
+    ),
+    -- Ticked: courses ticked in SMS for a registration that has none of our rows. They make a whole class.
+    Ticked AS (
+        SELECT R.DegreeId, R.RegisterInId, R.SemesterNo, D.CourseId, COUNT(DISTINCT R.StudentsId) AS Students
+        FROM Reg R
+        JOIN UNIStudentSemesterRegistration SR WITH (NOLOCK) ON SR.StudentId = R.StudentsId AND SR.DegreeId = R.DegreeId AND SR.SemseterStatusId = R.SemesterNo
+        JOIN UNIStudentSemesterRegistrationDetails D WITH (NOLOCK) ON D.StudentSemesterRegistrationId = SR.Id AND D.CourseId IS NOT NULL
+        WHERE NOT EXISTS (SELECT 1 FROM UNI_StudentCourseSection C WITH (NOLOCK)
+                          WHERE C.StudentId = R.StudentsId AND C.DegreeId = R.DegreeId AND C.SemesterNo = R.SemesterNo)
+        GROUP BY R.DegreeId, R.RegisterInId, R.SemesterNo, D.CourseId
+    ),
+    Cls AS (
+        SELECT DegreeId, RegisterInId, SemesterNo, CourseId, SectionId, Students FROM Placed
+        UNION ALL
+        SELECT T.DegreeId, T.RegisterInId, T.SemesterNo, T.CourseId, NULL, T.Students
+        FROM Ticked T
+        WHERE NOT EXISTS (SELECT 1 FROM Placed P WHERE P.DegreeId = T.DegreeId AND P.RegisterInId = T.RegisterInId
+                                                   AND P.SemesterNo = T.SemesterNo AND P.CourseId = T.CourseId)
+    )
+    SELECT SEM.Id AS SemesterId, SEM.Code AS Semester, SEM.StartDate AS SemesterStart,
+           G.Id AS DegreeId, G.DegreeCode, G.DegreeName AS Degree, G.Department, G.Faculty,
+           K.SemesterNo, C.Id AS CourseId, C.Code AS CourseCode, C.Title AS Course, V.Part, X.[Name] AS Section, K.Students,
+           TE.Id AS TeacherId, TE.[Name] AS Teacher, TE.Designation, ISNULL(PL.Weeks, 0) AS PlanWeeks, ISNULL(PL.Covered, 0) AS CoveredWeeks
+    FROM Cls K
+    JOIN Deg G ON G.Id = K.DegreeId
+    JOIN UNI_Course C WITH (NOLOCK) ON C.Id = K.CourseId
+    CROSS APPLY (SELECT 1 AS Component, ''Theory'' AS Part WHERE C.TheoryCreditHours + C.TutorialCreditHours > 0
+                 UNION ALL SELECT 2, ''Lab'' WHERE C.LabCreditHours > 0) V
+    LEFT JOIN UNIAcademicYearSemesterDetails SEM WITH (NOLOCK) ON SEM.Id = K.RegisterInId
+    LEFT JOIN UNI_Section X WITH (NOLOCK) ON X.Id = K.SectionId
+    LEFT JOIN UNI_TeacherCourse TC WITH (NOLOCK) ON TC.DegreeId = K.DegreeId AND TC.RegisterInId = K.RegisterInId AND TC.SemesterNo = K.SemesterNo
+         AND TC.CourseId = K.CourseId AND TC.Component = V.Component
+         AND (TC.SectionId = K.SectionId OR (TC.SectionId IS NULL AND K.SectionId IS NULL))
+    LEFT JOIN UNI_Teacher TE WITH (NOLOCK) ON TE.Id = TC.TeacherId
+    OUTER APPLY (SELECT COUNT(*) AS Weeks, SUM(CASE WHEN CP.IsCovered = 1 THEN 1 ELSE 0 END) AS Covered
+                 FROM UNI_CoursePlan CP WITH (NOLOCK)
+                 WHERE CP.DegreeId = K.DegreeId AND CP.RegisterInId = K.RegisterInId AND CP.SemesterNo = K.SemesterNo
+                   AND CP.CourseId = K.CourseId AND CP.Component = V.Component
+                   AND (CP.SectionId = K.SectionId OR (CP.SectionId IS NULL AND K.SectionId IS NULL))) PL
+    ORDER BY SEM.StartDate, G.DegreeName, C.Code, X.[Name], V.Component
+    OPTION (RECOMPILE);   -- plan for the filters actually chosen
+END');
+
+-- 16. Dashboard_MyUni_Results: final grades of each class: waiting for approval, published, passed and failed (Results tab).
+-- One row per class part (a course's theory or lab, of one section; Section NULL = the whole class) that has grades or was submitted.
+-- State: Waiting = submitted by the teacher and not published since; Sent back = returned to the teacher; Published; Draft = grades
+-- typed, nothing submitted or published. Waiting follows the same rule as the office's Grades badge.
+-- Passed and Failed count published grades only, by the grade scale.
+DROP PROCEDURE IF EXISTS dbo.Dashboard_MyUni_Results;
+EXEC (N'CREATE PROCEDURE dbo.Dashboard_MyUni_Results
+    @CompanyId    INT              = NULL,
+    @BranchId     INT              = NULL,   -- NULL or 0 = all
+    @FacultyId    UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @DepartmentId INT              = NULL,   -- NULL or 0 = all
+    @DegreeId     UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @SemesterId   UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @StartDate    DATE             = NULL,   -- NULL = no limit
+    @EndDate      DATE             = NULL    -- whole day included; NULL = no limit
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @From     DATE = ISNULL(@StartDate, ''19000101'');
+    DECLARE @To       DATE = DATEADD(DAY, 1, ISNULL(@EndDate, ''99991230''));
+    DECLARE @AllDates BIT  = CASE WHEN @StartDate IS NULL AND @EndDate IS NULL THEN 1 ELSE 0 END;
+    ;WITH Deg AS (
+        SELECT UD.Id, UD.DegreeCode, UD.DegreeName, UD.Status, D.[Description] AS Department, FA.Faculty
+        FROM UNIDegree UD WITH (NOLOCK)
+        LEFT JOIN Departments D WITH (NOLOCK) ON D.Id = UD.DepartmentId
+        OUTER APPLY (SELECT TOP 1 F.[Description] AS Faculty
+                     FROM FacultyDetails FD WITH (NOLOCK)
+                     JOIN Faculty F WITH (NOLOCK) ON F.FacultyGUID = FD.FacultyGUID
+                     WHERE FD.DepartmentId = UD.DepartmentId
+                     ORDER BY F.[Description]) FA
+        WHERE UD.CompanyId = @CompanyId
+          AND (@DegreeId IS NULL OR UD.Id = @DegreeId)
+          AND (ISNULL(@DepartmentId, 0) = 0 OR UD.DepartmentId = @DepartmentId)
+          AND (@FacultyId IS NULL OR EXISTS (SELECT 1 FROM FacultyDetails FD2 WITH (NOLOCK)
+                                             WHERE FD2.DepartmentId = UD.DepartmentId AND FD2.FacultyGUID = @FacultyId))
+    ),
+    -- Sem: the semesters the dates select. A semester is taken to run from its start until the next semester of the
+    -- company starts (or to its own end date when that is later), and the latest one has no end. So the gaps between
+    -- semesters, and a semester stored with a one-day span, still belong to a semester.
+    Sem AS (
+        SELECT SD.Id
+        FROM UNIAcademicYearSemesterDetails SD WITH (NOLOCK)
+        JOIN UNIAcademicCalender AC WITH (NOLOCK) ON AC.Id = SD.AcademicCalenderId AND AC.CompanyId = @CompanyId
+        OUTER APPLY (SELECT MIN(N.StartDate) AS NextStart
+                     FROM UNIAcademicYearSemesterDetails N WITH (NOLOCK)
+                     JOIN UNIAcademicCalender NC WITH (NOLOCK) ON NC.Id = N.AcademicCalenderId AND NC.CompanyId = @CompanyId
+                     WHERE N.StartDate > SD.StartDate) NX
+        WHERE SD.StartDate < @To
+          AND CASE WHEN NX.NextStart IS NULL THEN CAST(''99991231'' AS DATE)
+                   WHEN SD.EndDate > DATEADD(DAY, -1, NX.NextStart) THEN SD.EndDate
+                   ELSE DATEADD(DAY, -1, NX.NextStart) END >= @From
+    ),
+    -- Mark: every grade with the section it belongs to: the one on the course''s row, else the student''s main section.
+    Mark AS (
+        SELECT M.StudentId, M.DegreeId, M.RegisterInId, M.SemesterNo, M.CourseId, M.Component, M.IsPublished, M.PublishedTime,
+               CASE WHEN M.IsPublished = 0 THEN ISNULL(M.UpdatedTime, M.CreatedTime) ELSE M.PublishedTime END AS ChangedTime,
+               ISNULL(GS.IsPass, CASE WHEN M.GradePoints > 0 THEN 1 ELSE 0 END) AS IsPass,
+               CASE WHEN X.Kind = 2 THEN X.Id WHEN W.Whole = 1 THEN NULL ELSE X.Id END AS SectionId
+        FROM UNI_StudentGrade M WITH (NOLOCK)
+        JOIN UNIStudents S WITH (NOLOCK) ON S.Id = M.StudentId
+        LEFT JOIN UNI_StudentCourseSection R WITH (NOLOCK) ON R.StudentId = M.StudentId AND R.RegisterInId = M.RegisterInId AND R.CourseId = M.CourseId
+        LEFT JOIN UNI_StudentSection SS WITH (NOLOCK) ON SS.StudentId = M.StudentId AND SS.DegreeId = M.DegreeId
+        LEFT JOIN UNI_Section X WITH (NOLOCK) ON X.Id = CASE WHEN R.SectionId IS NOT NULL OR R.IsRetake = 1 THEN R.SectionId ELSE SS.SectionId END
+        LEFT JOIN UNI_GradeScale GS WITH (NOLOCK) ON GS.Grade = M.Grade AND GS.Status = 1
+        -- Whole: this part was taught or submitted as one class, so its grades are not split by main section.
+        CROSS APPLY (SELECT CASE WHEN EXISTS (SELECT 1 FROM UNI_GradeSubmission Q WITH (NOLOCK)
+                                              WHERE Q.DegreeId = M.DegreeId AND Q.RegisterInId = M.RegisterInId AND Q.SemesterNo = M.SemesterNo
+                                                AND Q.CourseId = M.CourseId AND Q.Component = M.Component AND Q.SectionId IS NULL)
+                                   OR EXISTS (SELECT 1 FROM UNI_TeacherCourse Q WITH (NOLOCK)
+                                              WHERE Q.DegreeId = M.DegreeId AND Q.RegisterInId = M.RegisterInId AND Q.SemesterNo = M.SemesterNo
+                                                AND Q.CourseId = M.CourseId AND Q.Component = M.Component AND Q.SectionId IS NULL)
+                                 THEN 1 ELSE 0 END AS Whole) W
+        WHERE M.DegreeId IN (SELECT Id FROM Deg)
+          AND (ISNULL(@BranchId, 0) = 0 OR S.BranchId = @BranchId)
+          AND (@SemesterId IS NULL OR M.RegisterInId = @SemesterId)
+          AND (@AllDates = 1 OR M.RegisterInId IN (SELECT Id FROM Sem))
+    ),
+    Cls AS (
+        SELECT DegreeId, RegisterInId, SemesterNo, CourseId, Component, SectionId,
+               COUNT(DISTINCT StudentId) AS Students,
+               SUM(CASE WHEN IsPublished = 1 THEN 1 ELSE 0 END) AS Published,
+               SUM(CASE WHEN IsPublished = 1 AND IsPass = 1 THEN 1 ELSE 0 END) AS Passed,
+               SUM(CASE WHEN IsPublished = 1 AND IsPass = 0 THEN 1 ELSE 0 END) AS Failed,
+               MAX(PublishedTime) AS PublishedTime, MAX(ChangedTime) AS ChangedTime
+        FROM Mark
+        GROUP BY DegreeId, RegisterInId, SemesterNo, CourseId, Component, SectionId
+    ),
+    Sub AS (
+        SELECT Q.DegreeId, Q.RegisterInId, Q.SemesterNo, Q.CourseId, Q.Component, Q.SectionId, Q.State, Q.SubmittedTime, Q.ReviewedTime, Q.TeacherId
+        FROM UNI_GradeSubmission Q WITH (NOLOCK)
+        JOIN UNI_Teacher T WITH (NOLOCK) ON T.Id = Q.TeacherId
+        WHERE Q.DegreeId IN (SELECT Id FROM Deg)
+          AND (ISNULL(@BranchId, 0) = 0 OR T.BranchId = @BranchId)
+          AND (@SemesterId IS NULL OR Q.RegisterInId = @SemesterId)
+          AND (@AllDates = 1 OR Q.RegisterInId IN (SELECT Id FROM Sem))
+    ),
+    Part AS (
+        SELECT ISNULL(K.DegreeId, Q.DegreeId) AS DegreeId, ISNULL(K.RegisterInId, Q.RegisterInId) AS RegisterInId,
+               ISNULL(K.SemesterNo, Q.SemesterNo) AS SemesterNo, ISNULL(K.CourseId, Q.CourseId) AS CourseId,
+               ISNULL(K.Component, Q.Component) AS Component, ISNULL(K.SectionId, Q.SectionId) AS SectionId,
+               ISNULL(K.Students, 0) AS Students, ISNULL(K.Published, 0) AS Published, ISNULL(K.Passed, 0) AS Passed, ISNULL(K.Failed, 0) AS Failed,
+               Q.TeacherId, Q.SubmittedTime, K.PublishedTime,
+               CASE WHEN Q.State = 1 AND NOT (ISNULL(K.PublishedTime, ''19000101'') >= Q.SubmittedTime AND K.PublishedTime >= K.ChangedTime) THEN ''Waiting''
+                    WHEN Q.State = 2 AND ISNULL(K.PublishedTime, ''19000101'') < ISNULL(Q.ReviewedTime, Q.SubmittedTime) THEN ''Sent back''
+                    WHEN K.Published > 0 THEN ''Published''
+                    ELSE ''Draft'' END AS State
+        FROM Cls K
+        FULL OUTER JOIN Sub Q ON Q.DegreeId = K.DegreeId AND Q.RegisterInId = K.RegisterInId AND Q.SemesterNo = K.SemesterNo
+             AND Q.CourseId = K.CourseId AND Q.Component = K.Component
+             AND (Q.SectionId = K.SectionId OR (Q.SectionId IS NULL AND K.SectionId IS NULL))
+    )
+    SELECT SEM.Id AS SemesterId, SEM.Code AS Semester, SEM.StartDate AS SemesterStart,
+           G.Id AS DegreeId, G.DegreeCode, G.DegreeName AS Degree, G.Department, G.Faculty,
+           P.SemesterNo, P.CourseId, C.Code AS CourseCode, C.Title AS Course, CASE P.Component WHEN 2 THEN ''Lab'' ELSE ''Theory'' END AS Part,
+           X.[Name] AS Section, TE.[Name] AS Teacher, P.State, P.SubmittedTime, P.PublishedTime,
+           P.Students, P.Published, P.Passed, P.Failed
+    FROM Part P
+    JOIN Deg G ON G.Id = P.DegreeId
+    LEFT JOIN UNI_Course C WITH (NOLOCK) ON C.Id = P.CourseId
+    LEFT JOIN UNIAcademicYearSemesterDetails SEM WITH (NOLOCK) ON SEM.Id = P.RegisterInId
+    LEFT JOIN UNI_Section X WITH (NOLOCK) ON X.Id = P.SectionId
+    LEFT JOIN UNI_TeacherCourse TC WITH (NOLOCK) ON TC.DegreeId = P.DegreeId AND TC.RegisterInId = P.RegisterInId AND TC.SemesterNo = P.SemesterNo
+         AND TC.CourseId = P.CourseId AND TC.Component = P.Component
+         AND (TC.SectionId = P.SectionId OR (TC.SectionId IS NULL AND P.SectionId IS NULL))
+    LEFT JOIN UNI_Teacher TE WITH (NOLOCK) ON TE.Id = ISNULL(TC.TeacherId, P.TeacherId)
+    ORDER BY SEM.StartDate, G.DegreeName, C.Code, X.[Name], P.Component
+    OPTION (RECOMPILE);   -- plan for the filters actually chosen
+END');
+
+-- 17. Dashboard_MyUni_Applications: online applications by degree, decision and test fee (Admissions tab, Online applications).
+-- Decision: Under review, Confirmed or Rejected. TestFee: the state of the test fee challan, named as on the office's Applications page.
+DROP PROCEDURE IF EXISTS dbo.Dashboard_MyUni_Applications;
+EXEC (N'CREATE PROCEDURE dbo.Dashboard_MyUni_Applications
+    @CompanyId    INT              = NULL,
+    @BranchId     INT              = NULL,   -- NULL or 0 = all
+    @FacultyId    UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @DepartmentId INT              = NULL,   -- NULL or 0 = all
+    @DegreeId     UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @SemesterId   UNIQUEIDENTIFIER = NULL,   -- NULL = all
+    @StartDate    DATE             = NULL,   -- NULL = no limit
+    @EndDate      DATE             = NULL    -- whole day included; NULL = no limit
+AS
+BEGIN
+    SET NOCOUNT ON;
+    DECLARE @From     DATE = ISNULL(@StartDate, ''19000101'');
+    DECLARE @To       DATE = DATEADD(DAY, 1, ISNULL(@EndDate, ''99991230''));
+    -- An application belongs to no semester, so @SemesterId is accepted but not used; the dates go by the day it was made.
+    ;WITH Deg AS (
+        SELECT UD.Id, UD.DegreeCode, UD.DegreeName, UD.Status, D.[Description] AS Department, FA.Faculty
+        FROM UNIDegree UD WITH (NOLOCK)
+        LEFT JOIN Departments D WITH (NOLOCK) ON D.Id = UD.DepartmentId
+        OUTER APPLY (SELECT TOP 1 F.[Description] AS Faculty
+                     FROM FacultyDetails FD WITH (NOLOCK)
+                     JOIN Faculty F WITH (NOLOCK) ON F.FacultyGUID = FD.FacultyGUID
+                     WHERE FD.DepartmentId = UD.DepartmentId
+                     ORDER BY F.[Description]) FA
+        WHERE UD.CompanyId = @CompanyId
+          AND (@DegreeId IS NULL OR UD.Id = @DegreeId)
+          AND (ISNULL(@DepartmentId, 0) = 0 OR UD.DepartmentId = @DepartmentId)
+          AND (@FacultyId IS NULL OR EXISTS (SELECT 1 FROM FacultyDetails FD2 WITH (NOLOCK)
+                                             WHERE FD2.DepartmentId = UD.DepartmentId AND FD2.FacultyGUID = @FacultyId))
+    )
+    SELECT G.Id AS DegreeId, G.DegreeCode, G.DegreeName AS Degree, G.Department, G.Faculty,
+           CASE A.AdmissionStatus WHEN 1 THEN ''Confirmed'' WHEN 2 THEN ''Rejected'' ELSE ''Under review'' END AS Decision,
+           F.TestFee, COUNT(*) AS Applications, SUM(CASE WHEN F.TestFee = ''Unpaid'' THEN ISNULL(CH.TotalAmount, 0) ELSE 0 END) AS UnpaidAmount
+    FROM UNI_StudentsApplication A WITH (NOLOCK)
+    LEFT JOIN Deg G ON G.Id = A.DegreeId
+    LEFT JOIN UNIStudents S WITH (NOLOCK) ON S.Id = A.StudentId
+    LEFT JOIN UNIDegree UD0 WITH (NOLOCK) ON UD0.Id = A.DegreeId
+    LEFT JOIN UNIStudentsChallan CH WITH (NOLOCK) ON CH.Id = A.StudentChallanId
+    CROSS APPLY (SELECT CASE WHEN CH.Id IS NULL THEN ''No challan''
+                             WHEN CH.ChallanStatus IN (62, 1) THEN ''Paid''
+                             WHEN CH.ChallanStatus = 63 THEN ''Expired''
+                             WHEN CH.ChallanStatus = 64 THEN ''Adjusted''
+                             WHEN CH.ChallanStatus IN (40, 65, 66) THEN ''Cancelled''
+                             ELSE ''Unpaid'' END AS TestFee) F
+    WHERE A.Status = 1
+      AND (G.Id IS NOT NULL OR (A.DegreeId IS NULL AND @DegreeId IS NULL AND ISNULL(@DepartmentId, 0) = 0 AND @FacultyId IS NULL))
+      AND (ISNULL(@BranchId, 0) = 0 OR ISNULL(S.BranchId, UD0.BranchId) = @BranchId)
+      AND A.CreatedOn >= @From AND A.CreatedOn < @To
+    GROUP BY G.Id, G.DegreeCode, G.DegreeName, G.Department, G.Faculty, A.AdmissionStatus, F.TestFee
+    ORDER BY G.DegreeName
     OPTION (RECOMPILE);   -- plan for the filters actually chosen
 END');

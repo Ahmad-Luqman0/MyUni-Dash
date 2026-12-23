@@ -3,6 +3,7 @@
 import { handler, sectionRows, sectionName, intParam, guidParam, dateParam } from '../_lib/db.js'
 
 const PORTIONS = ['Summary', 'Registrations', 'Admissions', 'Collections', 'Receivables', 'Defaulters', 'Installments', 'Discounts',
+  'Applications', 'Sections', 'Teachers', 'Results',
   'Employees', 'SalaryStructure', 'SalarySheet', 'Attendance']
 
 export default handler(async (q) => {

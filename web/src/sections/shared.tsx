@@ -14,6 +14,16 @@ export function DegreeCell({ row }: { row: { degreeCode: string | null; degree: 
   )
 }
 
+/** Course code and part over its title, for table cells. */
+export function CourseCell({ row }: { row: { courseCode: string | null; course: string | null; part?: string } }) {
+  return (
+    <span className="block min-w-44">
+      <span className="block text-ink">{row.courseCode ?? 'Course'}{row.part && `, ${row.part.toLowerCase()}`}</span>
+      {row.course && <span className="block text-xs text-ink-3">{row.course}</span>}
+    </span>
+  )
+}
+
 /** A card whose body loads on its own (used on the overview, where each card reads a different portion). */
 export function Block<T>({ title, subtitle, state, noun, className, children }: {
   title: string; subtitle?: ReactNode; state: Loaded<T[]>; noun: string; className?: string; children: (rows: T[]) => ReactNode
